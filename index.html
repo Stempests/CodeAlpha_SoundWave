@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="SoundWave — Bollywood, Synthwave, and more. Good music, right here."/>
+  <title>SoundWave — Listen Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     APP SHELL
+═══════════════════════════════════════════════ -->
+<div class="app-shell">
+
+  <!-- ── LEFT SIDEBAR ─────────────────────────── -->
+  <aside class="nav-sidebar" id="navSidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18V5l12-2v13" stroke="url(#bg)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="6" cy="18" r="3" stroke="url(#bg)" stroke-width="2.2"/>
+          <circle cx="18" cy="16" r="3" stroke="url(#bg)" stroke-width="2.2"/>
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-name">SoundWave</span>
+    </div>
+
+    <nav class="sidebar-nav" role="navigation" aria-label="Main navigation">
+      <a class="nav-link active" data-page="home" href="#home" id="nav-home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="nav-link" data-page="discover" href="#discover" id="nav-discover">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Discover</span>
+      </a>
+      <a class="nav-link" data-page="artists" href="#artists" id="nav-artists">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Artists</span>
+      </a>
+      <a class="nav-link" data-page="library" href="#library" id="nav-library">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Library</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-section-label">YOUR PLAYLIST</div>
+    <div class="sidebar-playlist" id="sidebarPlaylist"></div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-eq" id="sidebarEq">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="sidebar-now" id="sidebarNow">
+        <img id="sidebarArt" src="album1.png" alt=""/>
+        <div class="sidebar-now-info">
+          <div class="sidebar-now-title" id="sidebarTitle">Neon Pulse</div>
+          <div class="sidebar-now-artist" id="sidebarArtist">Synthwave Collective</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ──────────────────────────── -->
+  <div class="main-wrapper">
+
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="search-wrap">
+        <svg class="search-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="searchInput" type="text" placeholder="Search a song, artist, or genre…" autocomplete="off"/>
+        <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" id="themeBtn" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="avatar" title="Profile">S</div>
+      </div>
+    </header>
+
+    <!-- Page Container -->
+    <main class="page-container" id="pageContainer">
+
+      <!-- ══ HOME PAGE ═══════════════════════════ -->
+      <section class="page active" id="page-home">
+
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <img class="hero-bg" src="hero.png" alt="" aria-hidden="true"/>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="hero-badge">🔥 Now Featuring</div>
+            <h1 class="hero-title" id="heroTitle">Neon Pulse</h1>
+            <p class="hero-artist" id="heroArtist">The Synthwave Collective</p>
+            <p class="hero-album" id="heroAlbum">Digital Dreams • 2024</p>
+            <div class="hero-actions">
+              <button class="hero-play-btn" id="heroPlayBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Play
+              </button>
+              <button class="hero-queue-btn" id="heroQueueBtn">Add to Queue</button>
+            </div>
+          </div>
+          <div class="hero-art-wrap">
+            <img class="hero-art" id="heroArt" src="album1.png" alt="Featured"/>
+          </div>
+          <div class="hero-dots" id="heroDots"></div>
+        </div>
+
+        <!-- Trending Now -->
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">🔥 What's Hot</h2>
+            <button class="see-all-btn" data-page="discover">View All</button>
+          </div>
+          <div class="songs-row" id="trendingRow"></div>
+        </div>
+
+        <!-- Bollywood Hits -->
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">🎬 Bollywood Favourites</h2>
+            <button class="see-all-btn" data-page="library">View All</button>
+          </div>
+          <div class="songs-row" id="bollywoodRow"></div>
+        </div>
+
+        <!-- Synthwave Picks -->
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">🌌 Synthwave & Electronic</h2>
+            <button class="see-all-btn" data-page="library">View All</button>
+          </div>
+          <div class="songs-row" id="synthwaveRow"></div>
+        </div>
+
+        <!-- Featured Artists -->
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">🎤 Artists to Follow</h2>
+            <button class="see-all-btn" data-page="artists">All Artists</button>
+          </div>
+          <div class="artists-row" id="artistsHomeRow"></div>
+        </div>
+
+      </section>
+
+      <!-- ══ DISCOVER PAGE ════════════════════════ -->
+      <section class="page" id="page-discover">
+        <div class="page-hero-title">
+          <h1>Discover</h1>
+          <p>Browse by genre, check the charts, or see what's new</p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">🎨 Pick a Genre</h2>
+          <div class="genres-grid" id="genresGrid"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">📈 Most Played</h2>
+          <div class="charts-list" id="chartsList"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">✨ Fresh Releases</h2>
+          <div class="songs-row" id="newReleasesRow"></div>
+        </div>
+      </section>
+
+      <!-- ══ ARTISTS PAGE ═════════════════════════ -->
+      <section class="page" id="page-artists">
+        <div class="page-hero-title">
+          <h1>Artists</h1>
+          <p>Everyone you love, all in one spot</p>
+        </div>
+        <div class="artists-grid" id="artistsGrid"></div>
+
+        <!-- Artist Detail Panel (hidden until click) -->
+        <div class="artist-detail" id="artistDetail">
+          <button class="artist-back-btn" id="artistBackBtn">← Back</button>
+          <div class="artist-detail-header">
+            <img class="artist-detail-img" id="artistDetailImg" src="" alt=""/>
+            <div class="artist-detail-info">
+              <div class="artist-detail-badge">Artist</div>
+              <h2 class="artist-detail-name" id="artistDetailName"></h2>
+              <p class="artist-detail-genre" id="artistDetailGenre"></p>
+              <button class="hero-play-btn" id="artistPlayBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Play All
+              </button>
+            </div>
+          </div>
+          <div class="section-title" style="margin-bottom:16px">Songs</div>
+          <div class="artist-songs-list" id="artistSongsList"></div>
+        </div>
+      </section>
+
+      <!-- ══ LIBRARY PAGE ══════════════════════════ -->
+      <section class="page" id="page-library">
+        <div class="page-hero-title">
+          <h1>Library</h1>
+          <p id="libraryCount">10 songs</p>
+        </div>
+
+        <div class="library-controls">
+          <div class="lib-search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="libSearch" placeholder="Find a song…" autocomplete="off"/>
+          </div>
+          <div class="lib-sort">
+            <label for="libSortSelect">Sort by:</label>
+            <select id="libSortSelect">
+              <option value="default">Default</option>
+              <option value="title">Title A–Z</option>
+              <option value="artist">Artist</option>
+              <option value="duration">Duration</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="library-table-head">
+          <span class="lth-num">#</span>
+          <span class="lth-title">TITLE</span>
+          <span class="lth-album">ALBUM</span>
+          <span class="lth-dur">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+        </div>
+        <div class="library-list" id="libraryList"></div>
+      </section>
+
+      <!-- ══ SEARCH RESULTS PAGE ══════════════════ -->
+      <section class="page" id="page-search">
+        <div class="page-hero-title">
+          <h1>Results</h1>
+          <p id="searchResultsLabel">Showing results for ""</p>
+        </div>
+        <div class="library-list" id="searchResultsList"></div>
+      </section>
+
+    </main>
+  </div><!-- /.main-wrapper -->
+
+  <!-- ── SIDEBAR OVERLAY (mobile) ─────────────── -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+</div><!-- /.app-shell -->
+
+<!-- ═══════════════════════════════════════════════
+     FULL-SCREEN PLAYER OVERLAY
+═══════════════════════════════════════════════ -->
+<div class="player-overlay" id="playerOverlay">
+  <div class="po-bg-art" id="poBgArt"></div>
+  <div class="po-blur"></div>
+  <div class="po-inner">
+    <button class="po-close" id="poClose" aria-label="Close player">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+      Now playing
+    </button>
+
+    <div class="po-art-wrap">
+      <div class="po-art-glow" id="poGlow"></div>
+      <div class="po-art-ring"></div>
+      <img class="po-art" id="poArt" src="album1.png" alt=""/>
+      <div class="po-vinyl-hole"></div>
+    </div>
+
+    <div class="po-info">
+      <div class="po-like-row">
+        <div>
+          <h2 class="po-title" id="poTitle">Neon Pulse</h2>
+          <p class="po-artist" id="poArtist">The Synthwave Collective</p>
+          <p class="po-album" id="poAlbum">Digital Dreams • 2024</p>
+        </div>
+        <button class="like-btn" id="likeBtn" title="Like" aria-label="Like song">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+
+      <!-- Visualizer -->
+      <div class="po-visualizer" id="poVisualizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <!-- Progress -->
+      <div class="po-progress-section">
+        <span class="po-time" id="poCurrentTime">0:00</span>
+        <div class="po-progress-track" id="poProgressTrack">
+          <div class="po-progress-fill" id="poProgressFill"></div>
+          <div class="po-progress-thumb" id="poProgressThumb"></div>
+        </div>
+        <span class="po-time" id="poTotalTime">3:00</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="po-controls">
+        <button class="po-ctrl secondary" id="poRepeat" title="Repeat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+        <button class="po-ctrl" id="poPrev" aria-label="Previous">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="po-ctrl po-play" id="poPlayBtn" aria-label="Play/Pause">
+          <svg class="ico-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg class="ico-pause hidden" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button class="po-ctrl" id="poNext" aria-label="Next">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="po-ctrl secondary" id="poShuffle" title="Shuffle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </button>
+      </div>
+
+      <!-- Volume -->
+      <div class="po-volume">
+        <button class="po-mute-btn" id="poMute" aria-label="Mute">
+          <svg id="poVolIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path id="poWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path id="poWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+        <div class="po-vol-track" id="poVolTrack">
+          <div class="po-vol-fill" id="poVolFill"></div>
+          <div class="po-vol-thumb" id="poVolThumb"></div>
+        </div>
+        <span class="po-vol-val" id="poVolVal">80%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     BOTTOM NOW-PLAYING BAR
+═══════════════════════════════════════════════ -->
+<footer class="now-playing-bar" id="nowPlayingBar">
+  <!-- Left: track info -->
+  <div class="npb-left" id="npbLeft">
+    <div class="npb-art-wrap">
+      <img class="npb-art" id="npbArt" src="album1.png" alt=""/>
+      <div class="npb-art-ring"></div>
+    </div>
+    <div class="npb-info">
+      <div class="npb-title" id="npbTitle">Neon Pulse</div>
+      <div class="npb-artist" id="npbArtist">The Synthwave Collective</div>
+    </div>
+    <button class="npb-like" id="npbLike" aria-label="Like">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+  </div>
+
+  <!-- Centre: controls + progress -->
+  <div class="npb-centre">
+    <div class="npb-controls">
+      <button class="npb-btn secondary" id="npbShuffle" title="Shuffle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+      </button>
+      <button class="npb-btn" id="npbPrev" aria-label="Previous">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="npb-btn npb-play" id="npbPlay" aria-label="Play/Pause">
+        <svg class="ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <svg class="ico-pause hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+      <button class="npb-btn" id="npbNext" aria-label="Next">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="npb-btn secondary" id="npbRepeat" title="Repeat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+    </div>
+    <div class="npb-progress-row">
+      <span class="npb-time" id="npbCurrent">0:00</span>
+      <div class="npb-progress" id="npbProgress">
+        <div class="npb-progress-fill" id="npbFill"></div>
+        <div class="npb-progress-thumb" id="npbThumb"></div>
+      </div>
+      <span class="npb-time" id="npbTotal">3:00</span>
+    </div>
+  </div>
+
+  <!-- Right: volume + expand -->
+  <div class="npb-right">
+    <div class="npb-autoplay">
+      <label for="npbAutoplay" class="npb-autoplay-label" title="Autoplay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </label>
+      <input type="checkbox" id="npbAutoplay" checked/>
+    </div>
+    <button class="npb-vol-btn" id="npbMute" aria-label="Mute">
+      <svg id="npbVolIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path id="npbWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path id="npbWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+    </button>
+    <div class="npb-vol-track" id="npbVolTrack">
+      <div class="npb-vol-fill" id="npbVolFill"></div>
+      <div class="npb-vol-thumb" id="npbVolThumb"></div>
+    </div>
+    <button class="npb-expand" id="npbExpand" title="Expand player" aria-label="Open full player">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<audio id="audioPlayer" preload="none"></audio>
+<script src="app.js"></script>
+</body>
+</html>
